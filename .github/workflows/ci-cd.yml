@@ -30,11 +30,12 @@ jobs:
         run: python3 tests/run.py src "$RUNNER_TEMP/bookcatalog-scenarios"
 
       - name: Check catalog loading
-        run: python3 tests/catalog_startup.py target/classes "$RUNNER_TEMP/catalog-startup.json"
+        run: python3 tests/catalog_startup.py target/classes "$RUNNER_TEMP/startup.json"
 
       - name: Check packaged application
         run: |
-          printf 'add|Book|Author\nfind|Author\nexit\n' | java -jar target/book-catalog-1.0.0.jar > "$RUNNER_TEMP/jar-output.txt"
+          printf 'add|Book|Author\nfind|Author\nexit\n' |
+            java -jar target/book-catalog-1.0.0.jar > "$RUNNER_TEMP/jar-output.txt"
           printf 'ADDED 1\n1|Book|Author|AVAILABLE\n' > "$RUNNER_TEMP/jar-expected.txt"
           diff -u "$RUNNER_TEMP/jar-expected.txt" "$RUNNER_TEMP/jar-output.txt"
 

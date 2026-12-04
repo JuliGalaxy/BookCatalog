@@ -67,6 +67,20 @@ java '-Dfile.encoding=UTF-8' -cp out Main --catalog tests/catalog-100.txt
 - `process/` — требования, карта и журнал.
 - `evidence/` — результаты запусков и разбор учебного сбоя.
 - `Отчёт.docx` и `BookCatalog.zip` — материалы для сдачи.
+- `ci/Отчёт GitHub Actions.pdf` — отчёт по автоматической сборке.
+
+## Автоматическая сборка
+
+GitHub Actions запускает сборку и проверки при каждом push, pull request или ручном запуске. Maven собирает исполняемый JAR, а workflow сохраняет его как артефакт `book-catalog-jar` на странице запуска. Maven-плагины и их зависимости кэшируются между совместимыми запусками.
+
+Локально при наличии Maven и JDK 17 можно выполнить:
+
+```powershell
+mvn clean verify
+java -jar target/book-catalog-1.0.0.jar
+```
+
+Для запуска JAR с примером из 100 книг добавьте `--catalog tests/catalog-100.txt` и выполняйте команду из корня проекта.
 
 Для автоматической проверки нужны Python 3 и JDK 17. Укажите путь к установленной JDK и запустите:
 
