@@ -24,5 +24,5 @@ java '-Dfile.encoding=UTF-8' -cp out Main --catalog tests/catalog-100.txt
 Проверка с Python 3 и JDK 17 на Windows:
 $env:BOOKCATALOG_JAVA_HOME = 'C:\Program Files\Java\jdk-17'
 python tests/run.py src evidence/verified
-В src/Main.java 127 непустых строк, строк только с комментариями нет.
+В src/Main.java 130 непустых строк, строк только с комментариями нет.
 Требования, карта, журнал и памятка находятся в process/, сценарии в tests/, фактические результаты в evidence/, промпты в prompts/.

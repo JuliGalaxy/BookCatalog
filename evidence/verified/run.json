@@ -1,12 +1,12 @@
 {
   "source": "src",
   "sha256": {
-    "Main.java": "c7fa065aae303b6790759f0b96620128ece5e72b7f06853c8f1b207f962650b8"
+    "Main.java": "0a790e049f6981a335352b16ca16c826a68d03894d84a5eb87bbde191645e0bd"
   },
-  "requirements_sha256": "854927b2c0bb4d5b9863bdf31244002e0b65c37ca2afb68a58fd91f20644f6b5",
+  "requirements_sha256": "d73d8aa0a3f2e465846767120662795c17e8e6c9c26ccbd75ca189092055a970",
   "tests_sha256": "21933153ab6a9bb256738532f3c021149f493a27f779d833524c60e6c2d713b9",
   "lines": {
-    "Main.java": 127
+    "Main.java": 130
   },
   "checks": [
     {
@@ -22,7 +22,7 @@
         "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
         "-Dfile.encoding=UTF-8",
         "-cp",
-        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpextesi6y",
+        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpbt_5we5h",
         "Main"
       ],
       "actual": "",
@@ -44,7 +44,7 @@
         "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
         "-Dfile.encoding=UTF-8",
         "-cp",
-        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpextesi6y",
+        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpbt_5we5h",
         "Main"
       ],
       "actual": "",
@@ -67,7 +67,7 @@
         "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
         "-Dfile.encoding=UTF-8",
         "-cp",
-        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpextesi6y",
+        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpbt_5we5h",
         "Main"
       ],
       "actual": "NOT_FOUND\n",
@@ -91,7 +91,7 @@
         "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
         "-Dfile.encoding=UTF-8",
         "-cp",
-        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpextesi6y",
+        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpbt_5we5h",
         "Main"
       ],
       "actual": "ADDED 1\n1|Алые  паруса|Александр  Грин|AVAILABLE\nNOT_FOUND\nNOT_FOUND\n",
@@ -114,7 +114,7 @@
         "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
         "-Dfile.encoding=UTF-8",
         "-cp",
-        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpextesi6y",
+        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpbt_5we5h",
         "Main"
       ],
       "actual": "ADDED 1\nADDED 2\nADDED 3\nLENT 3\n1|Стихи|Анна|AVAILABLE\n3|Стихи|Анна|LOANED\n",
@@ -139,7 +139,7 @@
         "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
         "-Dfile.encoding=UTF-8",
         "-cp",
-        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpextesi6y",
+        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpbt_5we5h",
         "Main"
       ],
       "actual": "ADDED 1\nLENT 1\nALREADY_LOANED\n1|Мир|Лев|LOANED\nRETURNED 1\nALREADY_AVAILABLE\n1|Мир|Лев|AVAILABLE\nLENT 1\n",
@@ -163,7 +163,7 @@
         "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
         "-Dfile.encoding=UTF-8",
         "-cp",
-        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpextesi6y",
+        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpbt_5we5h",
         "Main"
       ],
       "actual": "INVALID_INPUT\nINVALID_INPUT\nNOT_FOUND\nNOT_FOUND\nNOT_FOUND\nNOT_FOUND\nINVALID_INPUT\nINVALID_INPUT\nNOT_FOUND\n",
@@ -188,7 +188,7 @@
         "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
         "-Dfile.encoding=UTF-8",
         "-cp",
-        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpextesi6y",
+        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpbt_5we5h",
         "Main"
       ],
       "actual": "ADDED 1\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\n1|X|Y|AVAILABLE\nLENT 1\nRETURNED 1\n1|X|Y|AVAILABLE\n",
@@ -212,7 +212,7 @@
         "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
         "-Dfile.encoding=UTF-8",
         "-cp",
-        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpextesi6y",
+        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpbt_5we5h",
         "Main"
       ],
       "actual": "INVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nADDED 1\n1|X|Y|AVAILABLE\n",
@@ -236,7 +236,7 @@
         "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
         "-Dfile.encoding=UTF-8",
         "-cp",
-        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpextesi6y",
+        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpbt_5we5h",
         "Main"
       ],
       "actual": "ADDED 1\nLENT 1\nUNKNOWN_COMMAND\nUNKNOWN_COMMAND\nUNKNOWN_COMMAND\nUNKNOWN_COMMAND\n1|X|Y|LOANED\n",
@@ -259,7 +259,7 @@
         "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
         "-Dfile.encoding=UTF-8",
         "-cp",
-        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpextesi6y",
+        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpbt_5we5h",
         "Main"
       ],
       "actual": "ADDED 1\nNOT_FOUND\n1|\tТекст\t|\tЛев\t|AVAILABLE\n",
@@ -282,7 +282,7 @@
         "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
         "-Dfile.encoding=UTF-8",
         "-cp",
-        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpextesi6y",
+        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpbt_5we5h",
         "Main"
       ],
       "actual": "ADDED 1\nADDED 2\n1|One|I|AVAILABLE\nNOT_FOUND\n",
@@ -318,7 +318,7 @@
         "-encoding",
         "UTF-8",
         "-d",
-        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpextesi6y",
+        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpbt_5we5h",
         "src\\Main.java"
       ],
       "exit": 0,

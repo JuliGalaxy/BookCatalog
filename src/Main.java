@@ -72,7 +72,10 @@ public class Main {
 
     public static void main(String[] args) {
         Library library = new Library();
-        Scanner console = new Scanner(System.in, StandardCharsets.UTF_8);
+        java.io.Console terminal = System.console();
+        Scanner console = terminal == null
+                ? new Scanner(System.in, StandardCharsets.UTF_8)
+                : new Scanner(terminal.reader());
         Scanner input = console;
         System.setOut(new java.io.PrintStream(System.out, true, StandardCharsets.UTF_8));
         if (args.length > 0) {

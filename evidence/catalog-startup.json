@@ -9,7 +9,7 @@
     "tests\\catalog-100.txt"
   ],
   "console_input": "find|Лев Толстой\nlend|1\nreturn|1\nexit\n",
-  "code_sha256": "c7fa065aae303b6790759f0b96620128ece5e72b7f06853c8f1b207f962650b8",
+  "code_sha256": "0a790e049f6981a335352b16ca16c826a68d03894d84a5eb87bbde191645e0bd",
   "catalog_sha256": "98694d9b2838c73912942e5a57dbfb3d27217d8a01b2e6f74df7844aa31b5c18",
   "checks": [
     {
