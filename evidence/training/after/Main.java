@@ -1,0 +1,114 @@
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+class Book {
+    final int number;
+    final String title;
+    final String author;
+    boolean loaned;
+
+    Book(int number, String title, String author) {
+        this.number = number;
+        this.title = title;
+        this.author = author;
+    }
+}
+
+class Library {
+    private final List<Book> books = new ArrayList<>();
+
+    void add(String title, String author) {
+        Book book = new Book(books.size() + 1, title, author);
+        books.add(book);
+        System.out.println("ADDED " + book.number);
+    }
+
+    void find(String author) {
+        boolean found = false;
+        for (Book book : books) {
+            if (book.author.equalsIgnoreCase(author)) {
+                String status = book.loaned ? "LOANED" : "AVAILABLE";
+                System.out.println(book.number + "|" + book.title + "|" + book.author + "|" + status);
+                found = true;
+            }
+        }
+        if (!found) {
+            System.out.println("NOT_FOUND");
+        }
+    }
+
+    void changeLoan(String numberText, boolean lend) {
+        if (!numberText.matches("[1-9][0-9]*")) {
+            System.out.println("INVALID_INPUT");
+            return;
+        }
+        int number;
+        try {
+            number = Integer.parseInt(numberText);
+        } catch (NumberFormatException exception) {
+            System.out.println("INVALID_INPUT");
+            return;
+        }
+        if (number > books.size()) {
+            System.out.println("NOT_FOUND");
+            return;
+        }
+        Book book = books.get(number - 1);
+        if (book.loaned == lend) {
+            System.out.println(lend ? "ALREADY_LOANED" : "ALREADY_AVAILABLE");
+            return;
+        }
+        book.loaned = lend;
+        System.out.println((lend ? "LENT " : "RETURNED ") + number);
+    }
+}
+
+public class Main {
+    private static String trimSpaces(String value) {
+        return value.replaceAll("^ +| +$", "");
+    }
+
+    public static void main(String[] args) {
+        Library library = new Library();
+        Scanner input = new Scanner(System.in, StandardCharsets.UTF_8);
+        System.setOut(new java.io.PrintStream(System.out, true, StandardCharsets.UTF_8));
+        while (input.hasNextLine()) {
+            String[] fields = input.nextLine().split("\\|", -1);
+            for (int i = 0; i < fields.length; i++) {
+                fields[i] = trimSpaces(fields[i]);
+            }
+            String command = fields[0];
+            if (command.isEmpty()) {
+                System.out.println("INVALID_INPUT");
+                continue;
+            }
+            int expected = switch (command) {
+                case "add" -> 3;
+                case "find", "lend", "return" -> 2;
+                case "exit" -> 1;
+                default -> 0;
+            };
+            if (expected == 0) {
+                System.out.println("UNKNOWN_COMMAND");
+                continue;
+            }
+            boolean valid = fields.length == expected;
+            for (String field : fields) {
+                valid &= !field.isEmpty();
+            }
+            if (!valid) {
+                System.out.println("INVALID_INPUT");
+                continue;
+            }
+            switch (command) {
+                case "add" -> library.add(fields[1], fields[2]);
+                case "find" -> library.find(fields[1]);
+                case "lend" -> library.changeLoan(fields[1], true);
+                case "return" -> library.changeLoan(fields[1], false);
+                case "exit" -> { return; }
+            }
+        }
+    }
+}

@@ -1,0 +1,95 @@
+{
+  "source": "evidence/training/after",
+  "sha256": {
+    "Main.java": "6f3ec2ffc13f02788a1d0502e77dd5c99bd24be9494413e625830353b8de584f"
+  },
+  "requirements_sha256": "a172504313d86b4cd2e6b29c592471d060a53ab89d0f9150141e9534fffc1f88",
+  "tests_sha256": "21933153ab6a9bb256738532f3c021149f493a27f779d833524c60e6c2d713b9",
+  "lines": {
+    "Main.java": 106
+  },
+  "checks": [
+    {
+      "id": "S04",
+      "req": [
+        "R02",
+        "R03",
+        "R04",
+        "R05"
+      ],
+      "boundary": "",
+      "title": "Регистр, внутренние пробелы, полное имя автора и точное сохранение полей",
+      "stdin": "  add  |  Алые  паруса  |  Александр  Грин  \n find |  александр  ГРИН  \nfind|Грин\nfind|Александр Грин\n",
+      "stdout": "ADDED 1\n1|Алые  паруса|Александр  Грин|AVAILABLE\nNOT_FOUND\nNOT_FOUND\n",
+      "command": [
+        "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
+        "-Dfile.encoding=UTF-8",
+        "-cp",
+        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmp7v41qvmt",
+        "Main"
+      ],
+      "actual": "ADDED 1\n1|Алые  паруса|Александр  Грин|AVAILABLE\nNOT_FOUND\nNOT_FOUND\n",
+      "stderr": "",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "id": "S05",
+      "req": [
+        "R03",
+        "R04",
+        "R06"
+      ],
+      "boundary": "",
+      "title": "Два одинаковых экземпляра, поиск по автору в порядке добавления",
+      "stdin": "add|Стихи|Анна\nadd|Проза|Иван\nadd|Стихи|Анна\nlend|3\nfind|АННА\n",
+      "stdout": "ADDED 1\nADDED 2\nADDED 3\nLENT 3\n1|Стихи|Анна|AVAILABLE\n3|Стихи|Анна|LOANED\n",
+      "command": [
+        "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
+        "-Dfile.encoding=UTF-8",
+        "-cp",
+        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmp7v41qvmt",
+        "Main"
+      ],
+      "actual": "ADDED 1\nADDED 2\nADDED 3\nLENT 3\n1|Стихи|Анна|AVAILABLE\n3|Стихи|Анна|LOANED\n",
+      "stderr": "",
+      "exit": 0,
+      "passed": true
+    }
+  ],
+  "environment": [
+    {
+      "cmd": [
+        "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
+        "-version"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "java version \"17.0.12\" 2024-07-16 LTS\nJava(TM) SE Runtime Environment (build 17.0.12+8-LTS-286)\nJava HotSpot(TM) 64-Bit Server VM (build 17.0.12+8-LTS-286, mixed mode, sharing)\n"
+    },
+    {
+      "cmd": [
+        "C:\\Program Files\\Java\\jdk-17\\bin\\javac.exe",
+        "-version"
+      ],
+      "exit": 0,
+      "stdout": "javac 17.0.12\n",
+      "stderr": ""
+    },
+    {
+      "cmd": [
+        "C:\\Program Files\\Java\\jdk-17\\bin\\javac.exe",
+        "--release",
+        "17",
+        "-encoding",
+        "UTF-8",
+        "-d",
+        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmp7v41qvmt",
+        "evidence\\training\\after\\Main.java"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}
