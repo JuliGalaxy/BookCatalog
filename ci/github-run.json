@@ -1,0 +1,161 @@
+{
+  "run": {
+    "id": 47341854547,
+    "name": "Build and test BookCatalog",
+    "head_sha": "d13b20b7f366a4086b28cfaa36c03b7cd015b739",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/JuliGalaxy/BookCatalog/actions/runs/47341854547",
+    "created_at": "2026-12-04T13:14:44Z",
+    "updated_at": "2026-12-04T13:15:00Z"
+  },
+  "jobs": [
+    {
+      "id": 145071468643,
+      "run_id": 47341854547,
+      "workflow_name": "Build and test BookCatalog",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/JuliGalaxy/BookCatalog/actions/runs/47341854547",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWGkkVM8AAAAhxu7wYw",
+      "head_sha": "d13b20b7f366a4086b28cfaa36c03b7cd015b739",
+      "url": "https://api.github.com/repos/JuliGalaxy/BookCatalog/actions/jobs/145071468643",
+      "html_url": "https://github.com/JuliGalaxy/BookCatalog/actions/runs/47341854547/job/145071468643",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-04T13:14:45Z",
+      "started_at": "2026-12-04T13:14:47Z",
+      "completed_at": "2026-12-04T13:14:59Z",
+      "name": "Build, test and package",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-04T13:14:47Z",
+          "completed_at": "2026-12-04T13:14:48Z"
+        },
+        {
+          "name": "Check out repository",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-04T13:14:48Z",
+          "completed_at": "2026-12-04T13:14:49Z"
+        },
+        {
+          "name": "Set up Java 17 and cache Maven downloads",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-04T13:14:49Z",
+          "completed_at": "2026-12-04T13:14:50Z"
+        },
+        {
+          "name": "Maven cache hit = true",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-04T13:14:50Z",
+          "completed_at": "2026-12-04T13:14:50Z"
+        },
+        {
+          "name": "Build executable JAR",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-04T13:14:50Z",
+          "completed_at": "2026-12-04T13:14:54Z"
+        },
+        {
+          "name": "Check catalog scenarios",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-04T13:14:54Z",
+          "completed_at": "2026-12-04T13:14:56Z"
+        },
+        {
+          "name": "Check catalog loading",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-04T13:14:56Z",
+          "completed_at": "2026-12-04T13:14:57Z"
+        },
+        {
+          "name": "Check packaged application",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-04T13:14:57Z",
+          "completed_at": "2026-12-04T13:14:57Z"
+        },
+        {
+          "name": "Upload executable application",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-04T13:14:57Z",
+          "completed_at": "2026-12-04T13:14:58Z"
+        },
+        {
+          "name": "Post Set up Java 17 and cache Maven downloads",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-04T13:14:58Z",
+          "completed_at": "2026-12-04T13:14:58Z"
+        },
+        {
+          "name": "Post Check out repository",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-04T13:14:58Z",
+          "completed_at": "2026-12-04T13:14:58Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-04T13:14:58Z",
+          "completed_at": "2026-12-04T13:14:58Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/JuliGalaxy/BookCatalog/check-runs/145071468643",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000000007,
+      "runner_name": "GitHub Actions 1000000007",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15844966605,
+      "node_id": "MDg6QXJ0aWZhY3QxNTg0NDk2NjYwNQ==",
+      "name": "book-catalog-jar",
+      "size_in_bytes": 5427,
+      "url": "https://api.github.com/repos/JuliGalaxy/BookCatalog/actions/artifacts/15844966605",
+      "archive_download_url": "https://api.github.com/repos/JuliGalaxy/BookCatalog/actions/artifacts/15844966605/zip",
+      "expired": false,
+      "digest": "sha256:476e3bb5746f68eb1b302835ae175a7ed5c997d58a14fa7fa8206afd927cbb19",
+      "created_at": "2026-12-04T13:14:58Z",
+      "updated_at": "2026-12-04T13:14:58Z",
+      "expires_at": "2027-03-04T13:14:45Z",
+      "workflow_run": {
+        "id": 47341854547,
+        "repository_id": 1483285588,
+        "head_repository_id": 1483285588,
+        "head_branch": "main",
+        "head_sha": "d13b20b7f366a4086b28cfaa36c03b7cd015b739"
+      }
+    }
+  ]
+}
