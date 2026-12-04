@@ -82,6 +82,19 @@ java -jar target/book-catalog-1.0.0.jar
 
 Для запуска JAR с примером из 100 книг добавьте `--catalog tests/catalog-100.txt` и выполняйте команду из корня проекта.
 
+## Развёртывание на Ubuntu
+
+На сервере пользователь `dion` запускает каталог из установленной версии:
+
+```bash
+cd ~/bookcatalog/current
+java -Dfile.encoding=UTF-8 -jar book-catalog.jar --catalog catalog-100.txt
+```
+
+Сервер находится в частной сети. Таймер systemd каждые пять минут проверяет текущий коммит `main` и устанавливает его только после успешного запуска workflow по событию `push`. Сервер скачивает исходники этого коммита, собирает JAR на JDK 17 и проверяет его запуск. После успеха ссылка `current` переключается на новый релиз; прежний остаётся в `~/bookcatalog/releases/`. Это pull-развёртывание, а JAR из GitHub Actions по-прежнему доступен как артефакт.
+
+Проверить состояние можно командами `systemctl status bookcatalog-sync.timer` и `journalctl -u bookcatalog-sync.service -n 30 --no-pager`. Код синхронизации и файлы systemd находятся в `deploy/`. Данные книг хранятся в памяти каждого запущенного процесса.
+
 Для автоматической проверки нужны Python 3 и JDK 17. Укажите путь к установленной JDK и запустите:
 
 ```powershell

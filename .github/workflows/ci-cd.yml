@@ -36,6 +36,9 @@ jobs:
       - name: Check catalog loading
         run: python3 tests/catalog_startup.py target/classes "$RUNNER_TEMP/startup.json"
 
+      - name: Check deployment gate
+        run: python3 -m unittest discover -s tests -p test_deploy.py
+
       - name: Check packaged application
         run: |
           printf 'add|Book|Author\nfind|Author\nexit\n' |

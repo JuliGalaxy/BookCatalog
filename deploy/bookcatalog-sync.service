@@ -1,0 +1,9 @@
+[Unit]
+Description=Deploy BookCatalog after successful GitHub Actions
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=dion
+ExecStart=/usr/bin/python3 /home/dion/bookcatalog/deployer/server_sync.py
