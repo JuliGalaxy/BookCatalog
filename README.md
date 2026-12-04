@@ -82,6 +82,28 @@ java -jar target/book-catalog-1.0.0.jar
 
 Для запуска JAR с примером из 100 книг добавьте `--catalog tests/catalog-100.txt` и выполняйте команду из корня проекта.
 
+## Docker-образ
+
+Многоэтапный `Dockerfile` собирает JAR с Maven и копирует его в образ с Java 17 JRE. GitHub Actions после успешной сборки и проверок публикует образ в GitHub Container Registry с тегами `latest` и `sha-<полный SHA коммита>`. Следующее за публикацией задание скачивает образ по тегу коммита и проверяет запуск.
+
+Скачать и запустить опубликованный образ:
+
+```bash
+docker pull ghcr.io/juligalaxy/bookcatalog:latest
+docker run --rm -it ghcr.io/juligalaxy/bookcatalog:latest
+```
+
+Для закрытого пакета перед скачиванием выполните `docker login ghcr.io -u ИМЯ_GITHUB` и введите токен GitHub с правом `read:packages`. Токен не следует добавлять в файлы проекта.
+
+Чтобы запустить контейнер с готовым каталогом в Linux из корня проекта:
+
+```bash
+docker run --rm -it -v "$(pwd)/tests/catalog-100.txt:/data/catalog-100.txt:ro" \
+  ghcr.io/juligalaxy/bookcatalog:latest --catalog /data/catalog-100.txt
+```
+
+Локальная сборка из корня репозитория выполняется командой `docker build -t bookcatalog:local .`. Каталог, как и при обычном запуске, хранится в памяти до выхода.
+
 ## Развёртывание на Ubuntu
 
 На сервере пользователь `dion` запускает каталог из установленной версии:

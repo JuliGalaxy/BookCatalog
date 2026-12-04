@@ -52,3 +52,63 @@ jobs:
           name: book-catalog-jar
           path: target/book-catalog-1.0.0.jar
           if-no-files-found: error
+
+  container:
+    name: Build and publish Docker image
+    needs: build
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: |
+            ghcr.io/juligalaxy/bookcatalog:latest
+            ghcr.io/juligalaxy/bookcatalog:sha-${{ github.sha }}
+          labels: |
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+
+  container-check:
+    name: Pull and test published image
+    needs: container
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
+    steps:
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Pull image by commit tag
+        run: docker pull ghcr.io/juligalaxy/bookcatalog:sha-${{ github.sha }}
+
+      - name: Check container and runtime image
+        env:
+          IMAGE: ghcr.io/juligalaxy/bookcatalog:sha-${{ github.sha }}
+        run: |
+          printf 'add|Book|Author\nfind|Book\nexit\n' |
+            docker run --rm -i "$IMAGE" > "$RUNNER_TEMP/container-output.txt"
+          printf 'ADDED 1\n1|Book|Author|AVAILABLE\n' > "$RUNNER_TEMP/container-expected.txt"
+          diff -u "$RUNNER_TEMP/container-expected.txt" "$RUNNER_TEMP/container-output.txt"
+          docker run --rm --entrypoint sh "$IMAGE" -c \
+            'test ! -e /app/src && ! command -v mvn && ! command -v javac'

@@ -1,0 +1,12 @@
+{
+  "image": "bookcatalog:local-test",
+  "server": "Ubuntu 24.04",
+  "command": "printf 'add|Анна Каренина|Лев Толстой\\nfind|Анна\\nlend|1\\nfind|Каренина\\nreturn|1\\nexit\\n' | docker run --rm -i bookcatalog:local-test",
+  "expected": "ADDED 1\n1|Анна Каренина|Лев Толстой|AVAILABLE\nLENT 1\n1|Анна Каренина|Лев Толстой|LOANED\nRETURNED 1\n",
+  "actual": "ADDED 1\n1|Анна Каренина|Лев Толстой|AVAILABLE\nLENT 1\n1|Анна Каренина|Лев Толстой|LOANED\nRETURNED 1\n",
+  "stderr": "",
+  "exit_code": 0,
+  "runtime_check_exit": 0,
+  "runtime_check_stderr": "",
+  "passed": true
+}
