@@ -16,6 +16,12 @@ java '-Dfile.encoding=UTF-8' -cp out Main
 После запуска программа ожидает ввода команды.
 Если в PATH несколько версий Java, используйте полный путь к java.exe и javac.exe из одной JDK 17.
 
+Готовый каталог из 100 книг находится в tests/catalog-100.txt. В PowerShell
+скопируйте его командой Get-Content -Raw -Encoding UTF8 tests/catalog-100.txt | Set-Clipboard,
+запустите программу и вставьте текст в окно терминала. После загрузки можно
+искать, выдавать и возвращать книги в том же сеансе. Каталог живёт до выхода.
+Проверка загрузки сохранена в evidence/catalog-100.json.
+
 Проверка с Python 3 и JDK 17 на Windows:
 $env:BOOKCATALOG_JAVA_HOME = 'C:\Program Files\Java\jdk-17'
 python tests/run.py src evidence/verified
