@@ -1,0 +1,78 @@
+Каталог книг • Сценарии v1 • 04.12.2026
+Основание — process/requirements.txt v1. Рабочая редакция для экспертной проверки. Решения студента по КТ1 и КТ2 ожидаются.
+
+Каждый S-ID запускается отдельным процессом с пустым каталогом. Действие для каждого — передать stdin в UTF-8, закрыть поток, дождаться штатного завершения и сверить stdout целиком. В S02 и S12 завершает сеанс команда exit. В остальных — EOF. Потоки напечатаны строками JSON: \n обозначает перевод строки, \t — табуляцию U+0009, "" — ноль символов. Формат в tests/cases.json идентичен. Пробелы внутри кавычек значимы.
+
+S01 | R01 | Запуск и немедленный EOF
+Граничный: Пустой поток (0 байт).
+stdin  ""
+stdout ""
+
+S02 | R01, R02 | Выход по exit с крайними пробелами
+Граничный: Первая команда завершает сеанс, в потоке остаётся ещё одна команда.
+stdin  " exit \nadd|Лишняя|Книга\n"
+stdout ""
+
+S03 | R01, R04, R05 | Поиск перед EOF
+Граничный: Пустой каталог, последний ввод без перевода строки.
+stdin  "find|Булгаков"
+stdout "NOT_FOUND\n"
+
+S04 | R02, R03, R04, R05 | Регистр, внутренние пробелы, полное имя автора и точное сохранение полей
+Обычный сценарий.
+stdin  "  add  |  Алые  паруса  |  Александр  Грин  \n find |  александр  ГРИН  \nfind|Грин\nfind|Александр Грин\n"
+stdout "ADDED 1\n1|Алые  паруса|Александр  Грин|AVAILABLE\nNOT_FOUND\nNOT_FOUND\n"
+
+S05 | R03, R04, R06 | Два одинаковых экземпляра, поиск по автору в порядке добавления
+Обычный сценарий.
+stdin  "add|Стихи|Анна\nadd|Проза|Иван\nadd|Стихи|Анна\nlend|3\nfind|АННА\n"
+stdout "ADDED 1\nADDED 2\nADDED 3\nLENT 3\n1|Стихи|Анна|AVAILABLE\n3|Стихи|Анна|LOANED\n"
+
+S06 | R03, R04, R06, R07, R09 | Выдача, повторная выдача, возврат, повторный возврат и проверка статуса
+Обычный сценарий.
+stdin  "add|Мир|Лев\nlend|1\nlend|1\nfind|Лев\nreturn|1\nreturn|1\nfind|Лев\nlend|1\n"
+stdout "ADDED 1\nLENT 1\nALREADY_LOANED\n1|Мир|Лев|LOANED\nRETURNED 1\nALREADY_AVAILABLE\n1|Мир|Лев|AVAILABLE\nLENT 1\n"
+
+S07 | R06, R07, R08, R09 | Корректные отсутствующие номера и числа вне диапазона
+Граничный: 0 и 1 — граница допустимых номеров. 2147483647 и 2147483648 — наибольший допустимый номер и следующий за ним.
+stdin  "lend|0\nreturn|0\nlend|1\nreturn|1\nlend|2147483647\nreturn|2147483647\nlend|2147483648\nreturn|2147483648\nfind|Лев\n"
+stdout "INVALID_INPUT\nINVALID_INPUT\nNOT_FOUND\nNOT_FOUND\nNOT_FOUND\nNOT_FOUND\nINVALID_INPUT\nINVALID_INPUT\nNOT_FOUND\n"
+
+S08 | R02, R06, R07, R08, R09 | Ведущий ноль, знак, Unicode-цифра, дробь, неполное число, внутренний пробел
+Граничный: Номера с запрещённой формой и пробелы вокруг допустимого номера.
+stdin  "add|X|Y\nlend|01\nreturn|+1\nlend|-1\nreturn|١\nlend|1.0\nreturn|1a\nlend|1 0\nfind|y\n lend | 1 \n return | 1 \nfind|y\n"
+stdout "ADDED 1\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\n1|X|Y|AVAILABLE\nLENT 1\nRETURNED 1\n1|X|Y|AVAILABLE\n"
+
+S09 | R02, R03, R04, R09 | Ошибки синтаксиса не создают запись и не расходуют номер
+Граничный: Пустая строка, имя команды или обязательное поле, лишний разделитель.
+stdin  "\n   \n|x\nadd\nadd|X\nadd||Y\nadd|X|  \nadd|X|Y|\nadd|X|Y|Z\nfind\nfind|\nfind|Y|\nlend|\nreturn|1|доп\nexit|\nadd|X|Y\nfind|Y\n"
+stdout "INVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nADDED 1\n1|X|Y|AVAILABLE\n"
+
+S10 | R02, R04, R06, R09 | Неизвестные команды с разным числом полей и точность имени команды
+Обычный сценарий.
+stdin  "add|X|Y\nlend|1\nADD|A|B\nabc\nabc||x\nLoAn|1\nfind|Y\n"
+stdout "ADDED 1\nLENT 1\nUNKNOWN_COMMAND\nUNKNOWN_COMMAND\nUNKNOWN_COMMAND\nUNKNOWN_COMMAND\n1|X|Y|LOANED\n"
+
+S11 | R02, R04, R05 | Сохранение табуляции в поле
+Граничный: Табуляция не является обычным пробелом U+0020.
+stdin  "add|\tТекст\t|\tЛев\t\nfind|Лев\nfind|\tлЕв\t\n"
+stdout "ADDED 1\nNOT_FOUND\n1|\tТекст\t|\tЛев\t|AVAILABLE\n"
+
+S12 | R01, R02, R04 | Юникод при поиске автора
+Граничный: Пары I и ı равны по Java equalsIgnoreCase, неодиночное SS не эквивалентно ß.
+stdin  "add|One|I\nadd|Два|ß\nfind|ı\nfind|SS\nexit\n"
+stdout "ADDED 1\nADDED 2\n1|One|I|AVAILABLE\nNOT_FOUND\n"
+
+Покрытие требований
+R01 → S01, S02, S03, S12
+R02 → S02, S04, S08, S09, S10, S11, S12
+R03 → S04, S05, S06, S09
+R04 → S03, S04, S05, S06, S09, S10, S11, S12
+R05 → S03, S04, S11
+R06 → S05, S06, S07, S08, S10
+R07 → S06, S07, S08
+R08 → S07, S08
+R09 → S06, S07, S08, S09, S10
+R10 → отдельная проверка исходников и среды: сверить java -version и javac -version, собрать исходники для Java 17, проверить наличие классов Book и Library, использование только стандартной библиотеки, подсчитать непустые строки программного кода без строк, содержащих только комментарии. Допустимо 50–150 включительно. Проверочный код считать отдельно.
+
+Открытое решение КТ1. Сценарии не имеют статуса утверждённых. В S11 действие R02 показано на входе "find|\tлЕв\t": предлагаем считать «обычными пробелами» только U+0020. Эксперту следует сверить это прочтение с автором наряду с остальными ожиданиями.

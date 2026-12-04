@@ -20,7 +20,7 @@ process = subprocess.Popen(
     text=True, encoding="utf-8",
 )
 loaded = [process.stdout.readline().rstrip("\r\n") for _ in range(100)]
-process.stdin.write("find|Лев Толстой\nlend|1\nreturn|1\nexit\n")
+process.stdin.write("find|Лев Толстой\nfind|Анна\nfind|Анна Каренина\nfind|Казаки\nlend|1\nreturn|1\nexit\n")
 process.stdin.flush()
 stdout, stderr = process.communicate(timeout=15)
 expected = [f"ADDED {i}" for i in range(1, 101)] + [
@@ -29,6 +29,9 @@ expected = [f"ADDED {i}" for i in range(1, 101)] + [
     "3|Воскресение|Лев Толстой|AVAILABLE",
     "4|Казаки|Лев Толстой|AVAILABLE",
     "5|Смерть Ивана Ильича|Лев Толстой|AVAILABLE",
+    "2|Анна Каренина|Лев Толстой|AVAILABLE",
+    "2|Анна Каренина|Лев Толстой|AVAILABLE",
+    "4|Казаки|Лев Толстой|AVAILABLE",
     "LENT 1",
     "RETURNED 1",
 ]
@@ -58,7 +61,7 @@ checks = [
 ]
 report = {
     "command": command + ["--catalog", str(catalog)],
-    "console_input": "find|Лев Толстой\nlend|1\nreturn|1\nexit\n",
+    "console_input": "find|Лев Толстой\nfind|Анна\nfind|Анна Каренина\nfind|Казаки\nlend|1\nreturn|1\nexit\n",
     "code_sha256": hashlib.sha256(Path("src/Main.java").read_bytes()).hexdigest(),
     "catalog_sha256": hashlib.sha256(catalog.read_bytes()).hexdigest(),
     "checks": checks,

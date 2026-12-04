@@ -30,10 +30,19 @@ class Library {
         output.println("ADDED " + book.number);
     }
 
-    void find(String author) {
+    private boolean containsIgnoreCase(String text, String query) {
+        for (int i = 0; i <= text.length() - query.length(); i++) {
+            if (text.regionMatches(true, i, query, 0, query.length())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    void find(String query) {
         boolean found = false;
         for (Book book : books) {
-            if (book.author.equalsIgnoreCase(author)) {
+            if (containsIgnoreCase(book.author, query) || containsIgnoreCase(book.title, query)) {
                 String status = book.loaned ? "LOANED" : "AVAILABLE";
                 output.println(book.number + "|" + book.title + "|" + book.author + "|" + status);
                 found = true;
