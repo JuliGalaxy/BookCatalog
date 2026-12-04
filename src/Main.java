@@ -18,11 +18,16 @@ class Book {
 
 class Library {
     private final List<Book> books = new ArrayList<>();
+    private final java.io.PrintWriter output;
+
+    Library(java.io.PrintWriter output) {
+        this.output = output;
+    }
 
     void add(String title, String author) {
         Book book = new Book(books.size() + 1, title, author);
         books.add(book);
-        System.out.println("ADDED " + book.number);
+        output.println("ADDED " + book.number);
     }
 
     void find(String author) {
@@ -30,38 +35,38 @@ class Library {
         for (Book book : books) {
             if (book.author.equalsIgnoreCase(author)) {
                 String status = book.loaned ? "LOANED" : "AVAILABLE";
-                System.out.println(book.number + "|" + book.title + "|" + book.author + "|" + status);
+                output.println(book.number + "|" + book.title + "|" + book.author + "|" + status);
                 found = true;
             }
         }
         if (!found) {
-            System.out.println("NOT_FOUND");
+            output.println("NOT_FOUND");
         }
     }
 
     void changeLoan(String numberText, boolean lend) {
         if (!numberText.matches("[1-9][0-9]*")) {
-            System.out.println("INVALID_INPUT");
+            output.println("INVALID_INPUT");
             return;
         }
         int number;
         try {
             number = Integer.parseInt(numberText);
         } catch (NumberFormatException exception) {
-            System.out.println("INVALID_INPUT");
+            output.println("INVALID_INPUT");
             return;
         }
         if (number > books.size()) {
-            System.out.println("NOT_FOUND");
+            output.println("NOT_FOUND");
             return;
         }
         Book book = books.get(number - 1);
         if (book.loaned == lend) {
-            System.out.println(lend ? "ALREADY_LOANED" : "ALREADY_AVAILABLE");
+            output.println(lend ? "ALREADY_LOANED" : "ALREADY_AVAILABLE");
             return;
         }
         book.loaned = lend;
-        System.out.println((lend ? "LENT " : "RETURNED ") + number);
+        output.println((lend ? "LENT " : "RETURNED ") + number);
     }
 }
 
@@ -71,13 +76,15 @@ public class Main {
     }
 
     public static void main(String[] args) {
-        Library library = new Library();
         java.io.Console terminal = System.console();
+        java.io.PrintWriter output = terminal == null
+                ? new java.io.PrintWriter(new java.io.OutputStreamWriter(System.out, StandardCharsets.UTF_8), true)
+                : terminal.writer();
+        Library library = new Library(output);
         Scanner console = terminal == null
                 ? new Scanner(System.in, StandardCharsets.UTF_8)
                 : new Scanner(terminal.reader());
         Scanner input = console;
-        System.setOut(new java.io.PrintStream(System.out, true, StandardCharsets.UTF_8));
         if (args.length > 0) {
             if (args.length != 2 || !args[0].equals("--catalog")) {
                 System.err.println("Usage: java Main [--catalog path]");
@@ -105,7 +112,7 @@ public class Main {
             }
             String command = fields[0];
             if (command.isEmpty()) {
-                System.out.println("INVALID_INPUT");
+                output.println("INVALID_INPUT");
                 continue;
             }
             int expected = switch (command) {
@@ -115,7 +122,7 @@ public class Main {
                 default -> 0;
             };
             if (expected == 0) {
-                System.out.println("UNKNOWN_COMMAND");
+                output.println("UNKNOWN_COMMAND");
                 continue;
             }
             boolean valid = fields.length == expected;
@@ -123,7 +130,7 @@ public class Main {
                 valid &= !field.isEmpty();
             }
             if (!valid) {
-                System.out.println("INVALID_INPUT");
+                output.println("INVALID_INPUT");
                 continue;
             }
             switch (command) {

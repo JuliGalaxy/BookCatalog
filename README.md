@@ -10,10 +10,12 @@
 javac -version
 New-Item -ItemType Directory -Force out
 javac -encoding UTF-8 --release 17 -d out src/Main.java
+chcp 65001
 java '-Dfile.encoding=UTF-8' -cp out Main
 ```
 
 Для компиляции нужна JDK 17. Параметр `'-Dfile.encoding=UTF-8'` заключён в кавычки, чтобы PowerShell передал его Java целиком. Если после запуска ничего не появилось, программа работает и ждёт ввода команды. Введите команду и нажмите Enter.
+Команда `chcp 65001` переключает кодовую страницу текущего окна терминала на UTF-8.
 
 ## Пример работы
 
@@ -40,6 +42,7 @@ exit
 В файле `tests/catalog-100.txt` находятся 100 команд добавления книг. После сборки выполните в PowerShell:
 
 ```powershell
+chcp 65001
 java '-Dfile.encoding=UTF-8' -cp out Main --catalog tests/catalog-100.txt
 ```
 

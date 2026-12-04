@@ -1,0 +1,329 @@
+{
+  "source": "src",
+  "sha256": {
+    "Main.java": "0a790e049f6981a335352b16ca16c826a68d03894d84a5eb87bbde191645e0bd"
+  },
+  "requirements_sha256": "d73d8aa0a3f2e465846767120662795c17e8e6c9c26ccbd75ca189092055a970",
+  "tests_sha256": "21933153ab6a9bb256738532f3c021149f493a27f779d833524c60e6c2d713b9",
+  "lines": {
+    "Main.java": 130
+  },
+  "checks": [
+    {
+      "id": "S01",
+      "req": [
+        "R01"
+      ],
+      "boundary": "Пустой поток (0 байт).",
+      "title": "Запуск и немедленный EOF",
+      "stdin": "",
+      "stdout": "",
+      "command": [
+        "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
+        "-Dfile.encoding=UTF-8",
+        "-cp",
+        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpbt_5we5h",
+        "Main"
+      ],
+      "actual": "",
+      "stderr": "",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "id": "S02",
+      "req": [
+        "R01",
+        "R02"
+      ],
+      "boundary": "Первая команда завершает сеанс, в потоке остаётся ещё одна команда.",
+      "title": "Выход по exit с крайними пробелами",
+      "stdin": " exit \nadd|Лишняя|Книга\n",
+      "stdout": "",
+      "command": [
+        "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
+        "-Dfile.encoding=UTF-8",
+        "-cp",
+        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpbt_5we5h",
+        "Main"
+      ],
+      "actual": "",
+      "stderr": "",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "id": "S03",
+      "req": [
+        "R01",
+        "R04",
+        "R05"
+      ],
+      "boundary": "Пустой каталог, последний ввод без перевода строки.",
+      "title": "Поиск перед EOF",
+      "stdin": "find|Булгаков",
+      "stdout": "NOT_FOUND\n",
+      "command": [
+        "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
+        "-Dfile.encoding=UTF-8",
+        "-cp",
+        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpbt_5we5h",
+        "Main"
+      ],
+      "actual": "NOT_FOUND\n",
+      "stderr": "",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "id": "S04",
+      "req": [
+        "R02",
+        "R03",
+        "R04",
+        "R05"
+      ],
+      "boundary": "",
+      "title": "Регистр, внутренние пробелы, полное имя автора и точное сохранение полей",
+      "stdin": "  add  |  Алые  паруса  |  Александр  Грин  \n find |  александр  ГРИН  \nfind|Грин\nfind|Александр Грин\n",
+      "stdout": "ADDED 1\n1|Алые  паруса|Александр  Грин|AVAILABLE\nNOT_FOUND\nNOT_FOUND\n",
+      "command": [
+        "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
+        "-Dfile.encoding=UTF-8",
+        "-cp",
+        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpbt_5we5h",
+        "Main"
+      ],
+      "actual": "ADDED 1\n1|Алые  паруса|Александр  Грин|AVAILABLE\nNOT_FOUND\nNOT_FOUND\n",
+      "stderr": "",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "id": "S05",
+      "req": [
+        "R03",
+        "R04",
+        "R06"
+      ],
+      "boundary": "",
+      "title": "Два одинаковых экземпляра, поиск по автору в порядке добавления",
+      "stdin": "add|Стихи|Анна\nadd|Проза|Иван\nadd|Стихи|Анна\nlend|3\nfind|АННА\n",
+      "stdout": "ADDED 1\nADDED 2\nADDED 3\nLENT 3\n1|Стихи|Анна|AVAILABLE\n3|Стихи|Анна|LOANED\n",
+      "command": [
+        "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
+        "-Dfile.encoding=UTF-8",
+        "-cp",
+        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpbt_5we5h",
+        "Main"
+      ],
+      "actual": "ADDED 1\nADDED 2\nADDED 3\nLENT 3\n1|Стихи|Анна|AVAILABLE\n3|Стихи|Анна|LOANED\n",
+      "stderr": "",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "id": "S06",
+      "req": [
+        "R03",
+        "R04",
+        "R06",
+        "R07",
+        "R09"
+      ],
+      "boundary": "",
+      "title": "Выдача, повторная выдача, возврат, повторный возврат и проверка статуса",
+      "stdin": "add|Мир|Лев\nlend|1\nlend|1\nfind|Лев\nreturn|1\nreturn|1\nfind|Лев\nlend|1\n",
+      "stdout": "ADDED 1\nLENT 1\nALREADY_LOANED\n1|Мир|Лев|LOANED\nRETURNED 1\nALREADY_AVAILABLE\n1|Мир|Лев|AVAILABLE\nLENT 1\n",
+      "command": [
+        "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
+        "-Dfile.encoding=UTF-8",
+        "-cp",
+        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpbt_5we5h",
+        "Main"
+      ],
+      "actual": "ADDED 1\nLENT 1\nALREADY_LOANED\n1|Мир|Лев|LOANED\nRETURNED 1\nALREADY_AVAILABLE\n1|Мир|Лев|AVAILABLE\nLENT 1\n",
+      "stderr": "",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "id": "S07",
+      "req": [
+        "R06",
+        "R07",
+        "R08",
+        "R09"
+      ],
+      "boundary": "0 и 1 — граница допустимых номеров. 2147483647 и 2147483648 — наибольший допустимый номер и следующий за ним.",
+      "title": "Корректные отсутствующие номера и числа вне диапазона",
+      "stdin": "lend|0\nreturn|0\nlend|1\nreturn|1\nlend|2147483647\nreturn|2147483647\nlend|2147483648\nreturn|2147483648\nfind|Лев\n",
+      "stdout": "INVALID_INPUT\nINVALID_INPUT\nNOT_FOUND\nNOT_FOUND\nNOT_FOUND\nNOT_FOUND\nINVALID_INPUT\nINVALID_INPUT\nNOT_FOUND\n",
+      "command": [
+        "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
+        "-Dfile.encoding=UTF-8",
+        "-cp",
+        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpbt_5we5h",
+        "Main"
+      ],
+      "actual": "INVALID_INPUT\nINVALID_INPUT\nNOT_FOUND\nNOT_FOUND\nNOT_FOUND\nNOT_FOUND\nINVALID_INPUT\nINVALID_INPUT\nNOT_FOUND\n",
+      "stderr": "",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "id": "S08",
+      "req": [
+        "R02",
+        "R06",
+        "R07",
+        "R08",
+        "R09"
+      ],
+      "boundary": "Номера с запрещённой формой и пробелы вокруг допустимого номера.",
+      "title": "Ведущий ноль, знак, Unicode-цифра, дробь, неполное число, внутренний пробел",
+      "stdin": "add|X|Y\nlend|01\nreturn|+1\nlend|-1\nreturn|١\nlend|1.0\nreturn|1a\nlend|1 0\nfind|y\n lend | 1 \n return | 1 \nfind|y\n",
+      "stdout": "ADDED 1\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\n1|X|Y|AVAILABLE\nLENT 1\nRETURNED 1\n1|X|Y|AVAILABLE\n",
+      "command": [
+        "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
+        "-Dfile.encoding=UTF-8",
+        "-cp",
+        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpbt_5we5h",
+        "Main"
+      ],
+      "actual": "ADDED 1\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\n1|X|Y|AVAILABLE\nLENT 1\nRETURNED 1\n1|X|Y|AVAILABLE\n",
+      "stderr": "",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "id": "S09",
+      "req": [
+        "R02",
+        "R03",
+        "R04",
+        "R09"
+      ],
+      "boundary": "Пустая строка, имя команды или обязательное поле, лишний разделитель.",
+      "title": "Ошибки синтаксиса не создают запись и не расходуют номер",
+      "stdin": "\n   \n|x\nadd\nadd|X\nadd||Y\nadd|X|  \nadd|X|Y|\nadd|X|Y|Z\nfind\nfind|\nfind|Y|\nlend|\nreturn|1|доп\nexit|\nadd|X|Y\nfind|Y\n",
+      "stdout": "INVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nADDED 1\n1|X|Y|AVAILABLE\n",
+      "command": [
+        "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
+        "-Dfile.encoding=UTF-8",
+        "-cp",
+        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpbt_5we5h",
+        "Main"
+      ],
+      "actual": "INVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nADDED 1\n1|X|Y|AVAILABLE\n",
+      "stderr": "",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "id": "S10",
+      "req": [
+        "R02",
+        "R04",
+        "R06",
+        "R09"
+      ],
+      "boundary": "",
+      "title": "Неизвестные команды с разным числом полей и точность имени команды",
+      "stdin": "add|X|Y\nlend|1\nADD|A|B\nabc\nabc||x\nLoAn|1\nfind|Y\n",
+      "stdout": "ADDED 1\nLENT 1\nUNKNOWN_COMMAND\nUNKNOWN_COMMAND\nUNKNOWN_COMMAND\nUNKNOWN_COMMAND\n1|X|Y|LOANED\n",
+      "command": [
+        "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
+        "-Dfile.encoding=UTF-8",
+        "-cp",
+        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpbt_5we5h",
+        "Main"
+      ],
+      "actual": "ADDED 1\nLENT 1\nUNKNOWN_COMMAND\nUNKNOWN_COMMAND\nUNKNOWN_COMMAND\nUNKNOWN_COMMAND\n1|X|Y|LOANED\n",
+      "stderr": "",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "id": "S11",
+      "req": [
+        "R02",
+        "R04",
+        "R05"
+      ],
+      "boundary": "Табуляция не является обычным пробелом U+0020.",
+      "title": "Сохранение табуляции в поле",
+      "stdin": "add|\tТекст\t|\tЛев\t\nfind|Лев\nfind|\tлЕв\t\n",
+      "stdout": "ADDED 1\nNOT_FOUND\n1|\tТекст\t|\tЛев\t|AVAILABLE\n",
+      "command": [
+        "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
+        "-Dfile.encoding=UTF-8",
+        "-cp",
+        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpbt_5we5h",
+        "Main"
+      ],
+      "actual": "ADDED 1\nNOT_FOUND\n1|\tТекст\t|\tЛев\t|AVAILABLE\n",
+      "stderr": "",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "id": "S12",
+      "req": [
+        "R01",
+        "R02",
+        "R04"
+      ],
+      "boundary": "Пары I и ı равны по Java equalsIgnoreCase, неодиночное SS не эквивалентно ß.",
+      "title": "Юникод при поиске автора",
+      "stdin": "add|One|I\nadd|Два|ß\nfind|ı\nfind|SS\nexit\n",
+      "stdout": "ADDED 1\nADDED 2\n1|One|I|AVAILABLE\nNOT_FOUND\n",
+      "command": [
+        "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
+        "-Dfile.encoding=UTF-8",
+        "-cp",
+        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpbt_5we5h",
+        "Main"
+      ],
+      "actual": "ADDED 1\nADDED 2\n1|One|I|AVAILABLE\nNOT_FOUND\n",
+      "stderr": "",
+      "exit": 0,
+      "passed": true
+    }
+  ],
+  "environment": [
+    {
+      "cmd": [
+        "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
+        "-version"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "java version \"17.0.12\" 2024-07-16 LTS\nJava(TM) SE Runtime Environment (build 17.0.12+8-LTS-286)\nJava HotSpot(TM) 64-Bit Server VM (build 17.0.12+8-LTS-286, mixed mode, sharing)\n"
+    },
+    {
+      "cmd": [
+        "C:\\Program Files\\Java\\jdk-17\\bin\\javac.exe",
+        "-version"
+      ],
+      "exit": 0,
+      "stdout": "javac 17.0.12\n",
+      "stderr": ""
+    },
+    {
+      "cmd": [
+        "C:\\Program Files\\Java\\jdk-17\\bin\\javac.exe",
+        "--release",
+        "17",
+        "-encoding",
+        "UTF-8",
+        "-d",
+        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpbt_5we5h",
+        "src\\Main.java"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}
