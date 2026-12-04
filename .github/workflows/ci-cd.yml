@@ -17,11 +17,15 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up Java 17 and cache Maven downloads
+        id: java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
           cache: maven
+
+      - name: Maven cache hit = ${{ steps.java.outputs.cache-hit }}
+        run: echo "Cache status recorded in the step name"
 
       - name: Build executable JAR
         run: mvn --batch-mode --no-transfer-progress clean verify
