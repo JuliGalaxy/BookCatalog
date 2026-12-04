@@ -3,11 +3,16 @@ import hashlib
 import json
 import os
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
-java = str(Path(os.environ["BOOKCATALOG_JAVA_HOME"]) / "bin" / "java.exe")
-command = [java, "-Dfile.encoding=UTF-8", "-cp", "out", "Main"]
+java_home = os.environ.get("BOOKCATALOG_JAVA_HOME")
+executable = "java.exe" if os.name == "nt" else "java"
+java = str(Path(java_home) / "bin" / executable) if java_home else "java"
+classes = sys.argv[1] if len(sys.argv) > 1 else "out"
+output_path = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("evidence/catalog-startup.json")
+command = [java, "-Dfile.encoding=UTF-8", "-cp", classes, "Main"]
 catalog = Path("tests/catalog-100.txt")
 process = subprocess.Popen(
     command + ["--catalog", str(catalog)],
@@ -58,7 +63,8 @@ report = {
     "catalog_sha256": hashlib.sha256(catalog.read_bytes()).hexdigest(),
     "checks": checks,
 }
-Path("evidence/catalog-startup.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+output_path.parent.mkdir(parents=True, exist_ok=True)
+output_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
 print("Catalog startup:", sum(c["passed"] for c in checks), "/", len(checks))
 if not all(c["passed"] for c in checks):
     raise SystemExit(1)

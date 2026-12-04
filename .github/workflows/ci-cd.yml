@@ -1,0 +1,46 @@
+name: Build and test BookCatalog
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build, test and package
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17 and cache Maven downloads
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Build executable JAR
+        run: mvn --batch-mode --no-transfer-progress clean verify
+
+      - name: Check catalog scenarios
+        run: python3 tests/run.py src "$RUNNER_TEMP/bookcatalog-scenarios"
+
+      - name: Check catalog loading
+        run: python3 tests/catalog_startup.py target/classes "$RUNNER_TEMP/catalog-startup.json"
+
+      - name: Check packaged application
+        run: |
+          printf 'add|Book|Author\nfind|Author\nexit\n' | java -jar target/book-catalog-1.0.0.jar > "$RUNNER_TEMP/jar-output.txt"
+          printf 'ADDED 1\n1|Book|Author|AVAILABLE\n' > "$RUNNER_TEMP/jar-expected.txt"
+          diff -u "$RUNNER_TEMP/jar-expected.txt" "$RUNNER_TEMP/jar-output.txt"
+
+      - name: Upload executable application
+        uses: actions/upload-artifact@v4
+        with:
+          name: book-catalog-jar
+          path: target/book-catalog-1.0.0.jar
+          if-no-files-found: error
