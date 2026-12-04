@@ -72,9 +72,30 @@ public class Main {
 
     public static void main(String[] args) {
         Library library = new Library();
-        Scanner input = new Scanner(System.in, StandardCharsets.UTF_8);
+        Scanner console = new Scanner(System.in, StandardCharsets.UTF_8);
+        Scanner input = console;
         System.setOut(new java.io.PrintStream(System.out, true, StandardCharsets.UTF_8));
-        while (input.hasNextLine()) {
+        if (args.length > 0) {
+            if (args.length != 2 || !args[0].equals("--catalog")) {
+                System.err.println("Usage: java Main [--catalog path]");
+                return;
+            }
+            try {
+                input = new Scanner(java.nio.file.Path.of(args[1]), StandardCharsets.UTF_8);
+            } catch (java.io.IOException | java.nio.file.InvalidPathException exception) {
+                System.err.println("Cannot read catalog: " + args[1]);
+                return;
+            }
+        }
+        while (true) {
+            if (!input.hasNextLine()) {
+                if (input == console) {
+                    break;
+                }
+                input.close();
+                input = console;
+                continue;
+            }
             String[] fields = input.nextLine().split("\\|", -1);
             for (int i = 0; i < fields.length; i++) {
                 fields[i] = trimSpaces(fields[i]);
