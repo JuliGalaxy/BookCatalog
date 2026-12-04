@@ -8,8 +8,8 @@
     "--catalog",
     "tests\\catalog-100.txt"
   ],
-  "console_input": "find|Лев Толстой\nlend|1\nreturn|1\nexit\n",
-  "code_sha256": "7b06693e8e48b7708ccb1d5b5926209d86e61d84542a457e9ce488aa21f457d9",
+  "console_input": "find|Лев Толстой\nfind|Анна\nfind|Анна Каренина\nfind|Казаки\nlend|1\nreturn|1\nexit\n",
+  "code_sha256": "2238ab1676d6a08cd4e18dbe410536e398ef6c39270147340cde016ac4890647",
   "catalog_sha256": "98694d9b2838c73912942e5a57dbfb3d27217d8a01b2e6f74df7844aa31b5c18",
   "checks": [
     {
@@ -121,6 +121,9 @@
         "3|Воскресение|Лев Толстой|AVAILABLE",
         "4|Казаки|Лев Толстой|AVAILABLE",
         "5|Смерть Ивана Ильича|Лев Толстой|AVAILABLE",
+        "2|Анна Каренина|Лев Толстой|AVAILABLE",
+        "2|Анна Каренина|Лев Толстой|AVAILABLE",
+        "4|Казаки|Лев Толстой|AVAILABLE",
         "LENT 1",
         "RETURNED 1"
       ],
@@ -230,6 +233,9 @@
         "3|Воскресение|Лев Толстой|AVAILABLE",
         "4|Казаки|Лев Толстой|AVAILABLE",
         "5|Смерть Ивана Ильича|Лев Толстой|AVAILABLE",
+        "2|Анна Каренина|Лев Толстой|AVAILABLE",
+        "2|Анна Каренина|Лев Толстой|AVAILABLE",
+        "4|Казаки|Лев Толстой|AVAILABLE",
         "LENT 1",
         "RETURNED 1"
       ],

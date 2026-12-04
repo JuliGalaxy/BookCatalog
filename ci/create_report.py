@@ -20,7 +20,7 @@ pdfmetrics.registerFont(TTFont("Consolas", "C:/Windows/Fonts/consola.ttf"))
 pdfmetrics.registerFontFamily("Arial", normal="Arial", bold="ArialBold")
 
 saved = json.loads(Path("ci/github-run.json").read_text(encoding="utf-8-sig"))
-deployment = json.loads(Path("ci/server-deployment.json").read_text(encoding="utf-8"))
+deployment = json.loads(Path("ci/server-search.json").read_text(encoding="utf-8"))
 run = saved["run"]
 jobs = saved["jobs"]
 if isinstance(jobs, dict):
@@ -91,7 +91,7 @@ make_table([
     ["actions/setup-java@v4", "Устанавливает Temurin JDK 17 и подключает кэш Maven по pom.xml."],
     ["Maven cache hit", "Показывает в имени шага, восстановлен ли кэш Maven."],
     ["mvn clean verify", "Компилирует код и собирает исполняемый JAR с главным классом Main."],
-    ["Проверки Python", "Выполняют 12 сценариев каталога и 5 проверок загрузки файла и ошибок."],
+    ["Проверки Python", "Выполняют 13 сценариев каталога и 5 проверок загрузки файла и ошибок."],
     ["Проверка деплоя", "Четыре теста проверяют, что ошибка, PR или другой коммит не разрешают установку."],
     ["Проверка JAR", "Запускает собранный JAR и сверяет вывод с ожидаемым."],
     ["actions/upload-artifact@v4", "Сохраняет JAR под именем book-catalog-jar для скачивания."],
@@ -115,10 +115,10 @@ p('Запуск для коммита <b>' + escape(run["head_sha"][:7]) + '</b>
 p('Запуск: <link href="' + escape(run["html_url"]) + '" color="blue">' + escape(run["html_url"]) +
   '</link>. Данные публичного API о запуске, шагах и артефакте сохранены в ci/github-run.json.')
 p('Проверено развёртывание коммита <b>' + escape(deployment["commit"][:7]) +
-  '</b> на Ubuntu 24.04: таймер активен, загружены 100 книг, прошли поиск по автору, '
-  'выдача и возврат. Результат сохранён в ci/server-deployment.json.')
+  '</b> на Ubuntu 24.04: таймер активен, загружены 100 книг, прошли поиск по названию '
+  '«Анна», «Анна Каренина» и «Казаки», выдача и возврат. Результат сохранён в ci/server-search.json.')
 p('Локально также выполнены mvn clean verify, повторная сборка Maven в offline-режиме '
-  'с уже загруженными плагинами, 12 основных и 5 дополнительных проверок. '
+  'с уже загруженными плагинами, 13 основных и 5 дополнительных проверок. '
   'При запуске тестов локальный Python и JDK 17 должны быть доступны в PATH.')
 heading("5. Как использовать результат")
 p('На сервере пользователь dion переходит в каталог <font name="Consolas">~/bookcatalog/current</font> '

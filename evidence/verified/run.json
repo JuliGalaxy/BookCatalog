@@ -1,12 +1,12 @@
 {
   "source": "src",
   "sha256": {
-    "Main.java": "7b06693e8e48b7708ccb1d5b5926209d86e61d84542a457e9ce488aa21f457d9"
+    "Main.java": "2238ab1676d6a08cd4e18dbe410536e398ef6c39270147340cde016ac4890647"
   },
-  "requirements_sha256": "d73d8aa0a3f2e465846767120662795c17e8e6c9c26ccbd75ca189092055a970",
-  "tests_sha256": "21933153ab6a9bb256738532f3c021149f493a27f779d833524c60e6c2d713b9",
+  "requirements_sha256": "02a3e0c1b4fb5ccc1d90f0e21b9c90a8a288a93547fe66688b1d947d7c465a10",
+  "tests_sha256": "2a16d9d04d10ed891b99c648d52af3d2a40c9bd5cd79a8673ec29144d663d454",
   "lines": {
-    "Main.java": 136
+    "Main.java": 144
   },
   "checks": [
     {
@@ -22,7 +22,7 @@
         "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
         "-Dfile.encoding=UTF-8",
         "-cp",
-        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpumeldbjb",
+        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpb1c7fvfq",
         "Main"
       ],
       "actual": "",
@@ -44,7 +44,7 @@
         "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
         "-Dfile.encoding=UTF-8",
         "-cp",
-        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpumeldbjb",
+        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpb1c7fvfq",
         "Main"
       ],
       "actual": "",
@@ -67,7 +67,7 @@
         "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
         "-Dfile.encoding=UTF-8",
         "-cp",
-        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpumeldbjb",
+        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpb1c7fvfq",
         "Main"
       ],
       "actual": "NOT_FOUND\n",
@@ -84,17 +84,17 @@
         "R05"
       ],
       "boundary": "",
-      "title": "Регистр, внутренние пробелы, полное имя автора и точное сохранение полей",
+      "title": "Регистр, внутренние пробелы и частичное имя автора",
       "stdin": "  add  |  Алые  паруса  |  Александр  Грин  \n find |  александр  ГРИН  \nfind|Грин\nfind|Александр Грин\n",
-      "stdout": "ADDED 1\n1|Алые  паруса|Александр  Грин|AVAILABLE\nNOT_FOUND\nNOT_FOUND\n",
+      "stdout": "ADDED 1\n1|Алые  паруса|Александр  Грин|AVAILABLE\n1|Алые  паруса|Александр  Грин|AVAILABLE\nNOT_FOUND\n",
       "command": [
         "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
         "-Dfile.encoding=UTF-8",
         "-cp",
-        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpumeldbjb",
+        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpb1c7fvfq",
         "Main"
       ],
-      "actual": "ADDED 1\n1|Алые  паруса|Александр  Грин|AVAILABLE\nNOT_FOUND\nNOT_FOUND\n",
+      "actual": "ADDED 1\n1|Алые  паруса|Александр  Грин|AVAILABLE\n1|Алые  паруса|Александр  Грин|AVAILABLE\nNOT_FOUND\n",
       "stderr": "",
       "exit": 0,
       "passed": true
@@ -114,7 +114,7 @@
         "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
         "-Dfile.encoding=UTF-8",
         "-cp",
-        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpumeldbjb",
+        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpb1c7fvfq",
         "Main"
       ],
       "actual": "ADDED 1\nADDED 2\nADDED 3\nLENT 3\n1|Стихи|Анна|AVAILABLE\n3|Стихи|Анна|LOANED\n",
@@ -139,7 +139,7 @@
         "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
         "-Dfile.encoding=UTF-8",
         "-cp",
-        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpumeldbjb",
+        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpb1c7fvfq",
         "Main"
       ],
       "actual": "ADDED 1\nLENT 1\nALREADY_LOANED\n1|Мир|Лев|LOANED\nRETURNED 1\nALREADY_AVAILABLE\n1|Мир|Лев|AVAILABLE\nLENT 1\n",
@@ -163,7 +163,7 @@
         "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
         "-Dfile.encoding=UTF-8",
         "-cp",
-        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpumeldbjb",
+        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpb1c7fvfq",
         "Main"
       ],
       "actual": "INVALID_INPUT\nINVALID_INPUT\nNOT_FOUND\nNOT_FOUND\nNOT_FOUND\nNOT_FOUND\nINVALID_INPUT\nINVALID_INPUT\nNOT_FOUND\n",
@@ -188,7 +188,7 @@
         "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
         "-Dfile.encoding=UTF-8",
         "-cp",
-        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpumeldbjb",
+        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpb1c7fvfq",
         "Main"
       ],
       "actual": "ADDED 1\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\n1|X|Y|AVAILABLE\nLENT 1\nRETURNED 1\n1|X|Y|AVAILABLE\n",
@@ -212,7 +212,7 @@
         "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
         "-Dfile.encoding=UTF-8",
         "-cp",
-        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpumeldbjb",
+        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpb1c7fvfq",
         "Main"
       ],
       "actual": "INVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nINVALID_INPUT\nADDED 1\n1|X|Y|AVAILABLE\n",
@@ -236,7 +236,7 @@
         "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
         "-Dfile.encoding=UTF-8",
         "-cp",
-        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpumeldbjb",
+        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpb1c7fvfq",
         "Main"
       ],
       "actual": "ADDED 1\nLENT 1\nUNKNOWN_COMMAND\nUNKNOWN_COMMAND\nUNKNOWN_COMMAND\nUNKNOWN_COMMAND\n1|X|Y|LOANED\n",
@@ -252,17 +252,17 @@
         "R05"
       ],
       "boundary": "Табуляция не является обычным пробелом U+0020.",
-      "title": "Сохранение табуляции в поле",
+      "title": "Табуляция сохраняется, поиск по части поля",
       "stdin": "add|\tТекст\t|\tЛев\t\nfind|Лев\nfind|\tлЕв\t\n",
-      "stdout": "ADDED 1\nNOT_FOUND\n1|\tТекст\t|\tЛев\t|AVAILABLE\n",
+      "stdout": "ADDED 1\n1|\tТекст\t|\tЛев\t|AVAILABLE\n1|\tТекст\t|\tЛев\t|AVAILABLE\n",
       "command": [
         "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
         "-Dfile.encoding=UTF-8",
         "-cp",
-        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpumeldbjb",
+        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpb1c7fvfq",
         "Main"
       ],
-      "actual": "ADDED 1\nNOT_FOUND\n1|\tТекст\t|\tЛев\t|AVAILABLE\n",
+      "actual": "ADDED 1\n1|\tТекст\t|\tЛев\t|AVAILABLE\n1|\tТекст\t|\tЛев\t|AVAILABLE\n",
       "stderr": "",
       "exit": 0,
       "passed": true
@@ -282,10 +282,34 @@
         "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
         "-Dfile.encoding=UTF-8",
         "-cp",
-        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpumeldbjb",
+        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpb1c7fvfq",
         "Main"
       ],
       "actual": "ADDED 1\nADDED 2\n1|One|I|AVAILABLE\nNOT_FOUND\n",
+      "stderr": "",
+      "exit": 0,
+      "passed": true
+    },
+    {
+      "id": "S13",
+      "req": [
+        "R03",
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "boundary": "Совпадение по названию и автору; регистр и отсутствие результата.",
+      "title": "Поиск по названию, части названия и имени автора",
+      "stdin": "add|Анна Каренина|Лев Толстой\nadd|Анна и лето|Анна Автор\nfind|Анна\nfind|Анна Каренина\nfind|ТОЛСТ\nfind|Отсутствует\nlend|1\nfind|карен\nexit\n",
+      "stdout": "ADDED 1\nADDED 2\n1|Анна Каренина|Лев Толстой|AVAILABLE\n2|Анна и лето|Анна Автор|AVAILABLE\n1|Анна Каренина|Лев Толстой|AVAILABLE\n1|Анна Каренина|Лев Толстой|AVAILABLE\nNOT_FOUND\nLENT 1\n1|Анна Каренина|Лев Толстой|LOANED\n",
+      "command": [
+        "C:\\Program Files\\Java\\jdk-17\\bin\\java.exe",
+        "-Dfile.encoding=UTF-8",
+        "-cp",
+        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpb1c7fvfq",
+        "Main"
+      ],
+      "actual": "ADDED 1\nADDED 2\n1|Анна Каренина|Лев Толстой|AVAILABLE\n2|Анна и лето|Анна Автор|AVAILABLE\n1|Анна Каренина|Лев Толстой|AVAILABLE\n1|Анна Каренина|Лев Толстой|AVAILABLE\nNOT_FOUND\nLENT 1\n1|Анна Каренина|Лев Толстой|LOANED\n",
       "stderr": "",
       "exit": 0,
       "passed": true
@@ -318,7 +342,7 @@
         "-encoding",
         "UTF-8",
         "-d",
-        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpumeldbjb",
+        "C:\\Users\\wipexe\\AppData\\Local\\Temp\\tmpb1c7fvfq",
         "src\\Main.java"
       ],
       "exit": 0,
