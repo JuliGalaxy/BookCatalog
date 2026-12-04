@@ -12,7 +12,6 @@ exit
 Сборка и запуск из корня проекта в PowerShell:
 New-Item -ItemType Directory -Force out
 javac -encoding UTF-8 --release 17 -d out src/Main.java
-chcp 65001
 java '-Dfile.encoding=UTF-8' -cp out Main
 После запуска программа ожидает ввода команды.
 Если в PATH несколько версий Java, используйте полный путь к java.exe и javac.exe из одной JDK 17.
