@@ -20,6 +20,7 @@ pdfmetrics.registerFont(TTFont("Consolas", "C:/Windows/Fonts/consola.ttf"))
 pdfmetrics.registerFontFamily("Arial", normal="Arial", bold="ArialBold")
 
 saved = json.loads(Path("ci/github-run.json").read_text(encoding="utf-8-sig"))
+deployment = json.loads(Path("ci/server-deployment.json").read_text(encoding="utf-8"))
 run = saved["run"]
 jobs = saved["jobs"]
 if isinstance(jobs, dict):
@@ -31,6 +32,8 @@ if run["conclusion"] != "success" or not any(a["name"] == "book-catalog-jar" for
     raise SystemExit("The saved run must have succeeded and contain the expected artifact.")
 if not any(step["name"] == "Maven cache hit = true" for job in jobs for step in job["steps"]):
     raise SystemExit("The saved run does not confirm a Maven cache hit.")
+if not deployment["passed"] or deployment["commit"] != run["head_sha"]:
+    raise SystemExit("Server deployment must match the verified CI commit.")
 
 styles = getSampleStyleSheet()
 styles.add(ParagraphStyle(name="TitleRu", fontName="ArialBold", fontSize=19, leading=24,
@@ -89,6 +92,7 @@ make_table([
     ["Maven cache hit", "Показывает в имени шага, восстановлен ли кэш Maven."],
     ["mvn clean verify", "Компилирует код и собирает исполняемый JAR с главным классом Main."],
     ["Проверки Python", "Выполняют 12 сценариев каталога и 5 проверок загрузки файла и ошибок."],
+    ["Проверка деплоя", "Четыре теста проверяют, что ошибка, PR или другой коммит не разрешают установку."],
     ["Проверка JAR", "Запускает собранный JAR и сверяет вывод с ожидаемым."],
     ["actions/upload-artifact@v4", "Сохраняет JAR под именем book-catalog-jar для скачивания."],
 ], [55*mm, 115*mm])
@@ -98,22 +102,29 @@ p('В pom.xml заданы плагины Maven. Внешних библиоте
   'репозиторий Maven и восстанавливает его при совпадении ключа на следующих запусках. '
   'В проверенном повторном запуске шаг «Maven cache hit = true» подтвердил восстановление кэша.')
 p('Результат сборки доступен как артефакт в разделе Artifacts страницы запуска. '
-  'В задании не указан сервер или площадка для развёртывания, поэтому автоматическая доставка '
-  'внешнему сервису не настроена. Артефакт предназначен для скачивания и запуска пользователем.')
+  'Сервер Ubuntu расположен в частной сети и сам проверяет состояние CI через публичный API GitHub. '
+  'Таймер systemd запускает проверку каждые пять минут. После успешного push-запуска '
+  'для текущего коммита main сервер получает именно этот исходный код, собирает JAR на JDK 17 '
+  'и проверяет его запуск. Только затем ссылка current атомарно переключается на новый релиз; '
+  'предыдущие версии сохраняются. Сервер пересобирает проверенный исходный код, а не скачивает '
+  'артефакт GitHub. Пароль сервера в репозитории и GitHub Actions не хранится.')
 heading("4. Результат проверки")
 p('Запуск для коммита <b>' + escape(run["head_sha"][:7]) + '</b> завершился со статусом '
   '<b>success</b>. Сборка, обе группы тестов, проверка запуска JAR и публикация артефакта '
   'успешны. Артефакт book-catalog-jar создан и не просрочен.')
 p('Запуск: <link href="' + escape(run["html_url"]) + '" color="blue">' + escape(run["html_url"]) +
   '</link>. Данные публичного API о запуске, шагах и артефакте сохранены в ci/github-run.json.')
+p('Проверено развёртывание коммита <b>' + escape(deployment["commit"][:7]) +
+  '</b> на Ubuntu 24.04: таймер активен, загружены 100 книг, прошли поиск по автору, '
+  'выдача и возврат. Результат сохранён в ci/server-deployment.json.')
 p('Локально также выполнены mvn clean verify, повторная сборка Maven в offline-режиме '
   'с уже загруженными плагинами, 12 основных и 5 дополнительных проверок. '
   'При запуске тестов локальный Python и JDK 17 должны быть доступны в PATH.')
 heading("5. Как использовать результат")
-p('На странице запуска открыть раздел Artifacts и скачать book-catalog-jar. После распаковки '
-  'запустить в PowerShell командой <font name="Consolas">java -jar book-catalog-1.0.0.jar</font>. '
-  'Для загрузки примера из 100 книг рядом понадобится файл tests/catalog-100.txt из репозитория '
-  'и аргументы <font name="Consolas">--catalog tests/catalog-100.txt</font>.')
+p('На сервере пользователь dion переходит в каталог <font name="Consolas">~/bookcatalog/current</font> '
+  'и запускает <font name="Consolas">java -Dfile.encoding=UTF-8 -jar book-catalog.jar '
+  '--catalog catalog-100.txt</font>. Приложение консольное и хранит данные в памяти сеанса. '
+  'Состояние таймера проверяется командой <font name="Consolas">systemctl status bookcatalog-sync.timer</font>.')
 story.append(PageBreak())
 heading("6. Код .github/workflows/ci-cd.yml")
 lines = Path(".github/workflows/ci-cd.yml").read_text(encoding="utf-8").splitlines()

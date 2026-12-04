@@ -1,0 +1,12 @@
+{
+  "server": "Ubuntu 24.04, user dion",
+  "commit": "c9d0bb9cd25accce32a025fc33ccea12c206fd4d",
+  "timer": "active",
+  "java": "openjdk version \"17.0.21.1\" 2026-11-17",
+  "action": "load 100 books, search author, lend 1, search again, return 1, exit",
+  "command": "cd ~/bookcatalog/current && printf 'find|Лев Толстой\\nlend|1\\nfind|Лев Толстой\\nreturn|1\\nexit\\n' | java -Dfile.encoding=UTF-8 -jar book-catalog.jar --catalog catalog-100.txt",
+  "actual_stdout": "ADDED 1\nADDED 2\nADDED 3\nADDED 4\nADDED 5\nADDED 6\nADDED 7\nADDED 8\nADDED 9\nADDED 10\nADDED 11\nADDED 12\nADDED 13\nADDED 14\nADDED 15\nADDED 16\nADDED 17\nADDED 18\nADDED 19\nADDED 20\nADDED 21\nADDED 22\nADDED 23\nADDED 24\nADDED 25\nADDED 26\nADDED 27\nADDED 28\nADDED 29\nADDED 30\nADDED 31\nADDED 32\nADDED 33\nADDED 34\nADDED 35\nADDED 36\nADDED 37\nADDED 38\nADDED 39\nADDED 40\nADDED 41\nADDED 42\nADDED 43\nADDED 44\nADDED 45\nADDED 46\nADDED 47\nADDED 48\nADDED 49\nADDED 50\nADDED 51\nADDED 52\nADDED 53\nADDED 54\nADDED 55\nADDED 56\nADDED 57\nADDED 58\nADDED 59\nADDED 60\nADDED 61\nADDED 62\nADDED 63\nADDED 64\nADDED 65\nADDED 66\nADDED 67\nADDED 68\nADDED 69\nADDED 70\nADDED 71\nADDED 72\nADDED 73\nADDED 74\nADDED 75\nADDED 76\nADDED 77\nADDED 78\nADDED 79\nADDED 80\nADDED 81\nADDED 82\nADDED 83\nADDED 84\nADDED 85\nADDED 86\nADDED 87\nADDED 88\nADDED 89\nADDED 90\nADDED 91\nADDED 92\nADDED 93\nADDED 94\nADDED 95\nADDED 96\nADDED 97\nADDED 98\nADDED 99\nADDED 100\n1|Война и мир|Лев Толстой|AVAILABLE\n2|Анна Каренина|Лев Толстой|AVAILABLE\n3|Воскресение|Лев Толстой|AVAILABLE\n4|Казаки|Лев Толстой|AVAILABLE\n5|Смерть Ивана Ильича|Лев Толстой|AVAILABLE\nLENT 1\n1|Война и мир|Лев Толстой|LOANED\n2|Анна Каренина|Лев Толстой|AVAILABLE\n3|Воскресение|Лев Толстой|AVAILABLE\n4|Казаки|Лев Толстой|AVAILABLE\n5|Смерть Ивана Ильича|Лев Толстой|AVAILABLE\nRETURNED 1\n",
+  "actual_stderr": "",
+  "exit_code": 0,
+  "passed": true
+}
