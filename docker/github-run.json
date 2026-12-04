@@ -1,0 +1,23 @@
+{
+  "run_id": 47347027019,
+  "head_sha": "033317e8abb4ae9f043b53706709542b019dcae4",
+  "html_url": "https://github.com/JuliGalaxy/BookCatalog/actions/runs/47347027019",
+  "source": "GitHub public run page; green success status on each job",
+  "jobs": [
+    {
+      "name": "Build, test and package",
+      "conclusion": "success",
+      "url": "/JuliGalaxy/BookCatalog/actions/runs/47347027019/job/145089290290"
+    },
+    {
+      "name": "Build and publish Docker image",
+      "conclusion": "success",
+      "url": "/JuliGalaxy/BookCatalog/actions/runs/47347027019/job/145089482413"
+    },
+    {
+      "name": "Pull and test published image",
+      "conclusion": "success",
+      "url": "/JuliGalaxy/BookCatalog/actions/runs/47347027019/job/145089815274"
+    }
+  ]
+}

@@ -93,7 +93,7 @@ docker pull ghcr.io/juligalaxy/bookcatalog:latest
 docker run --rm -it ghcr.io/juligalaxy/bookcatalog:latest
 ```
 
-Для закрытого пакета перед скачиванием выполните `docker login ghcr.io -u ИМЯ_GITHUB` и введите токен GitHub с правом `read:packages`. Токен не следует добавлять в файлы проекта.
+Образ доступен для скачивания без авторизации. Если настройки доступа пакета будут изменены на закрытые, перед скачиванием потребуется `docker login ghcr.io -u ИМЯ_GITHUB` и токен GitHub с правом `read:packages`. Токен не следует добавлять в файлы проекта.
 
 Чтобы запустить контейнер с готовым каталогом в Linux из корня проекта:
 

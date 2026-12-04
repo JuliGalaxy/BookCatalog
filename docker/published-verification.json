@@ -1,0 +1,14 @@
+{
+  "image": "ghcr.io/juligalaxy/bookcatalog:sha-033317e8abb4ae9f043b53706709542b019dcae4",
+  "image_digest": "ghcr.io/juligalaxy/bookcatalog@sha256:710e393dd336e7965266ad89f1a617c5866f7be7e3cada6849472e3b92a21cd6",
+  "pulled_anonymously": true,
+  "server": "Ubuntu 24.04",
+  "command": "printf 'add|Анна Каренина|Лев Толстой\\nfind|Анна\\nlend|1\\nfind|Каренина\\nreturn|1\\nexit\\n' | docker run --rm -i ghcr.io/juligalaxy/bookcatalog:sha-033317e8abb4ae9f043b53706709542b019dcae4",
+  "expected": "ADDED 1\n1|Анна Каренина|Лев Толстой|AVAILABLE\nLENT 1\n1|Анна Каренина|Лев Толстой|LOANED\nRETURNED 1\n",
+  "actual": "ADDED 1\n1|Анна Каренина|Лев Толстой|AVAILABLE\nLENT 1\n1|Анна Каренина|Лев Толстой|LOANED\nRETURNED 1\n",
+  "stderr": "",
+  "exit_code": 0,
+  "runtime_check_exit": 0,
+  "runtime_check_stderr": "",
+  "passed": true
+}
